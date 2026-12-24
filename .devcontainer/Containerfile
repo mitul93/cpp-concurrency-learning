@@ -19,7 +19,8 @@ ARG __CLANGD_VERSION="1:19.0-63"
 # renovate: suite=bullseye depName=clang
 ARG __CLANG_VERSION="1:19.0-63"
 # install apt packages and dependencies
-RUN --mount=type=cache,target=/var/cache/apt \
+RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,id=apt-cache-lib,target=/var/lib/apt,sharing=locked \
     apt-get update && \
     apt-get install -y --no-install-recommends \
     sudo git make curl gnupg2 wget ca-certificates openssh-client \
