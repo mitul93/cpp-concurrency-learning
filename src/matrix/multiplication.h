@@ -21,4 +21,14 @@ void multiply_naive(const Matrix<T>& A, const Matrix<T>& B, Matrix<T>& C) {
     }
 }
 
+template <typename T>
+Matrix<T> multiply_naive(const Matrix<T>& A, const Matrix<T>& B) {
+
+    Matrix<T> C(A.row(), B.col());
+
+    multiply_naive(A, B, C);
+
+    return C;
+}
+
 } // namespace matrix

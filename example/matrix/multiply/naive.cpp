@@ -1,6 +1,8 @@
 #include "matrix/matrix.h"
 #include "matrix/multiplication.h"
 #include "matrix/util.h"
+#include <chrono>
+#include <thread>
 
 int main() {
 
@@ -18,6 +20,10 @@ int main() {
     std::cout << "mat_a data=\n" << mat_a << "\n";
     std::cout << "mat_b data=\n" << mat_b << "\n";
     std::cout << "mat_c data=\n" << mat_c << "\n";
+
+    while (1) {
+        std::this_thread::sleep_for(std::chrono::seconds(50));
+    }
 
     return 0;
 }
